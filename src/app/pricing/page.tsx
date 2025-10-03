@@ -10,7 +10,7 @@ const pricingPlans = [
       '100 credits per month',
       'Email support',
     ],
-    checkout_url: 'https://your-store.lemonsqueezy.com/checkout/buy/VARIANT_ID_100', // TODO: Replace with your actual checkout URL
+    checkout_url: `https://${process.env.LEMONSQUEEZY_STORE_ID}.lemonsqueezy.com/checkout/buy/${process.env.LEMONSQUEEZY_VARIANT_ID_STARTER}`,
   },
   {
     name: 'Pro',
@@ -22,7 +22,7 @@ const pricingPlans = [
       'Priority email support',
       'Access to beta features',
     ],
-    checkout_url: 'https://your-store.lemonsqueezy.com/checkout/buy/VARIANT_ID_200', // TODO: Replace with your actual checkout URL
+    checkout_url: `https://${process.env.LEMONSQUEEZY_STORE_ID}.lemonsqueezy.com/checkout/buy/${process.env.LEMONSQUEEZY_VARIANT_ID_PRO}`,
   },
   {
     name: 'Enterprise',
@@ -34,7 +34,7 @@ const pricingPlans = [
       'Dedicated support',
       'Custom integrations',
     ],
-    checkout_url: 'https://your-store.lemonsqueezy.com/checkout/buy/VARIANT_ID_500', // TODO: Replace with your actual checkout URL
+    checkout_url: `https://${process.env.LEMONSQUEEZY_STORE_ID}.lemonsqueezy.com/checkout/buy/${process.env.LEMONSQUEEZY_VARIANT_ID_ENTERPRISE}`,
   },
 ];
 
