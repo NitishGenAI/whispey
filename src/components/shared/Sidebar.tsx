@@ -149,6 +149,7 @@ export default function Sidebar({
   const [mounted, setMounted] = useState(false)
   const [isSupportOpen, setIsSupportOpen] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
+  const [isBillingLoading, setIsBillingLoading] = useState(false)
 
   // Hotkey for toggling sidebar
   useHotkeys('meta+B', (e) => {
@@ -240,6 +241,30 @@ export default function Sidebar({
     } catch (error) {
       console.error('Error signing out:', error)
       setIsSigningOut(false)
+    }
+  }
+
+  const handleBilling = async () => {
+    try {
+      setIsBillingLoading(true)
+      const response = await fetch('/api/lemonsqueezy/portal')
+
+      if (!response.ok) {
+        // Handle non-2xx responses
+        const errorText = await response.text()
+        console.error('Failed to fetch billing portal URL:', errorText)
+        // Optionally, show a toast or notification to the user
+        return
+      }
+
+      const { url } = await response.json()
+      if (url) {
+        window.open(url, '_blank')
+      }
+    } catch (error) {
+      console.error('Error handling billing redirect:', error)
+    } finally {
+      setIsBillingLoading(false)
     }
   }
 
@@ -600,11 +625,13 @@ export default function Sidebar({
                         </>
                       )}
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild className="px-3 py-2 text-xs">
-                      <Link href="/settings">
-                        <Settings className="w-4 h-4 mr-2" />
-                        Settings
-                      </Link>
+                    <DropdownMenuItem
+                      onClick={handleBilling}
+                      disabled={isBillingLoading}
+                      className="px-3 py-2 text-xs"
+                    >
+                      <CreditCard className="w-4 h-4 mr-2" />
+                      {isBillingLoading ? 'Loading...' : 'Billing'}
                     </DropdownMenuItem>
                   </div>
                   <DropdownMenuSeparator />
