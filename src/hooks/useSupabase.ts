@@ -68,7 +68,7 @@ export const useInfiniteScroll = (table: string, options: any = {}) => {
         // Remove duplicates by checking existing IDs
         setData(prevData => {
           const existingIds = new Set(prevData.map(item => item.id))
-          //@ts-ignore
+          // @ts-expect-error - item is not strictly typed, so id is not guaranteed
           const uniqueNewData = fetchedData.filter(item => !existingIds.has(item.id))
           return [...prevData, ...uniqueNewData]
         })

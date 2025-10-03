@@ -107,12 +107,12 @@ export async function GET(request: NextRequest) {
 
     if (userProjects) {
       userProjects.forEach(up => {
-        // @ts-ignore
+        // @ts-expect-error - project is not strictly typed from Supabase join
         if (!projectIds.has(up.project.id)) {
           allProjects.push(
             mapProject(up.project, up.role, up.permissions, up.joined_at, 'member')
           )
-          // @ts-ignore
+          // @ts-expect-error - project is not strictly typed from Supabase join
 
           projectIds.add(up.project.id)
         }
@@ -121,13 +121,13 @@ export async function GET(request: NextRequest) {
 
     if (emailMappings) {
       emailMappings.forEach(em => {
-        // @ts-ignore
+        // @ts-expect-error - project is not strictly typed from Supabase join
 
         if (!projectIds.has(em.project.id)) {
           allProjects.push(
             mapProject(em.project, em.role, em.permissions, em.created_at, 'email_mapped')
           )
-          // @ts-ignore
+          // @ts-expect-error - project is not strictly typed from Supabase join
           projectIds.add(em.project.id)
         }
       })

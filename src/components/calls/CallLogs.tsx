@@ -500,7 +500,7 @@ const CallLogs: React.FC<CallLogsProps> = ({ project, agent, onBack, isLoading: 
     if (!agent?.id || !role) return null
 
     // Build select clause based on role permissions
-    let selectColumns = [
+    const selectColumns = [
       'id',
       'agent_id',
       'call_id',

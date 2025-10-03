@@ -91,9 +91,10 @@ function getSecureRandomInt(max: number): number {
     } while (randomInt >= threshold)
     return randomInt % max
   } else if (typeof require !== 'undefined') {
+import crypto from 'crypto';
+
     // Node.js environment - use crypto module with rejection sampling
     try {
-      const crypto = require('crypto')
       do {
         const bytes = crypto.randomBytes(4)
         randomInt = bytes.readUInt32BE(0)

@@ -24,7 +24,9 @@ import {
   Key,
   Download,
   Menu,
-  X
+  X,
+  CreditCard,
+  Wallet
 } from 'lucide-react'
 import Overview from './Overview'
 import CallLogs from './calls/CallLogs'
@@ -41,6 +43,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import QuickStartGuide from './QuickStartGuide'
+import { useUser } from '@clerk/nextjs'
 import { useMobile } from '@/hooks/use-mobile'
 
 interface DashboardProps {
@@ -105,6 +108,7 @@ const Dashboard: React.FC<DashboardProps> = ({ agentId }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { isMobile } = useMobile(768)
+  const { user } = useUser()
 
   const [vapiStatus, setVapiStatus] = useState<VapiStatus | null>(null)
   const [vapiStatusLoading, setVapiStatusLoading] = useState(false)
@@ -166,6 +170,14 @@ const Dashboard: React.FC<DashboardProps> = ({ agentId }) => {
       select: 'id',
       filters: [{ column: 'agent_id', operator: 'eq', value: agent.id }],
       limit: 1
+    } : null
+  )
+
+  const { data: creditInfo, loading: creditLoading } = useSupabaseQuery('user_credits',
+    user?.id ? {
+      select: 'credit_balance, lemonsqueezy_customer_id',
+      filters: [{ column: 'user_id', operator: 'eq', value: user.id }],
+      single: true
     } : null
   )
 
@@ -573,6 +585,29 @@ const Dashboard: React.FC<DashboardProps> = ({ agentId }) => {
                         }}
                       />
                     ) : null}
+
+                    <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 rounded-lg p-1 pr-3">
+                      <div className="p-2 bg-white dark:bg-gray-700 rounded-md">
+                        <Wallet className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+                      </div>
+                      {creditLoading ? (
+                        <div className="h-5 w-12 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                      ) : (
+                        <span className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                          ${creditInfo?.credit_balance?.toFixed(2) || '0.00'}
+                        </span>
+                      )}
+                    </div>
+
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => router.push('/pricing')}
+                      className="px-4 py-2 text-sm font-medium rounded-lg border-gray-200 dark:border-gray-700"
+                    >
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      Billing
+                    </Button>
                   </>
                 )}
               </div>
@@ -652,6 +687,23 @@ const Dashboard: React.FC<DashboardProps> = ({ agentId }) => {
                   })}
                 </div>
               </div> */}
+
+              {/* Account */}
+              <div>
+                <div className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wide">Account</div>
+                <div className="space-y-1">
+                  <button
+                    onClick={() => {
+                      router.push('/pricing');
+                      setShowMobileMenu(false);
+                    }}
+                    className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-all text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700`}
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    Billing
+                  </button>
+                </div>
+              </div>
 
               {/* Field Extractor for mobile */}
               {agent && (
